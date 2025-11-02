@@ -24,10 +24,10 @@ import java.io.IOException;
 import java.io.InputStream;
 
 import org.apache.pdfbox.io.IOUtils;
+import org.apache.pdfbox.io.RandomAccessRead;
+import org.apache.pdfbox.io.RandomAccessReadBuffer;
 import org.apache.pdfbox.io.RandomAccessReadBufferedFile;
 import org.apache.pdfbox.io.RandomAccessStreamCache.StreamCacheCreateFunction;
-import org.apache.pdfbox.io.RandomAccessReadBuffer;
-import org.apache.pdfbox.io.RandomAccessRead;
 import org.apache.pdfbox.pdfparser.FDFParser;
 import org.apache.pdfbox.pdfparser.PDFParser;
 import org.apache.pdfbox.pdmodel.PDDocument;
@@ -201,7 +201,7 @@ public class Loader
     public static PDDocument loadPDF(byte[] input, String password, InputStream keyStore, String alias)
             throws IOException
     {
-        return Loader.loadPDF(input, password, keyStore, alias, IOUtils.createMemoryOnlyStreamCache());
+        return Loader.loadPDF(input, password, keyStore, alias, IOUtils.createTempFileOnlyStreamCache());
     }
     
     /**
@@ -251,7 +251,7 @@ public class Loader
      */
     public static PDDocument loadPDF(File file) throws IOException
     {
-        return Loader.loadPDF(file, "", IOUtils.createMemoryOnlyStreamCache());
+        return Loader.loadPDF(file, "", IOUtils.createTempFileOnlyStreamCache());
     }
     
     /**
@@ -287,7 +287,7 @@ public class Loader
      */
     public static PDDocument loadPDF(File file, String password) throws IOException
     {
-        return Loader.loadPDF(file, password, null, null, IOUtils.createMemoryOnlyStreamCache());
+        return Loader.loadPDF(file, password, null, null, IOUtils.createTempFileOnlyStreamCache());
     }
     
     /**
@@ -327,7 +327,7 @@ public class Loader
     public static PDDocument loadPDF(File file, String password, InputStream keyStore, String alias)
             throws IOException
     {
-        return Loader.loadPDF(file, password, keyStore, alias, IOUtils.createMemoryOnlyStreamCache());
+        return Loader.loadPDF(file, password, keyStore, alias, IOUtils.createTempFileOnlyStreamCache());
     }
     
     /**
@@ -375,7 +375,7 @@ public class Loader
      */
     public static PDDocument loadPDF(RandomAccessRead randomAccessRead) throws IOException
     {
-        return Loader.loadPDF(randomAccessRead, "", null, null, IOUtils.createMemoryOnlyStreamCache());
+        return Loader.loadPDF(randomAccessRead, "", null, null, IOUtils.createTempFileOnlyStreamCache());
     }
 
     /**
@@ -413,7 +413,7 @@ public class Loader
     public static PDDocument loadPDF(RandomAccessRead randomAccessRead, String password) throws IOException
     {
         return Loader.loadPDF(randomAccessRead, password, null, null,
-                IOUtils.createMemoryOnlyStreamCache());
+                IOUtils.createTempFileOnlyStreamCache());
     }
 
     /**
@@ -433,7 +433,7 @@ public class Loader
             String alias) throws IOException
     {
         return Loader.loadPDF(randomAccessRead, password, keyStore, alias,
-                IOUtils.createMemoryOnlyStreamCache());
+                IOUtils.createTempFileOnlyStreamCache());
     }
 
     /**
