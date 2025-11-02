@@ -24,6 +24,7 @@ import java.awt.GraphicsDevice;
 import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+
 import org.apache.pdfbox.cos.COSName;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
@@ -52,7 +53,7 @@ public class PDFRenderer
     */
     private AnnotationFilter annotationFilter = annotation -> true;
 
-    private boolean subsamplingAllowed = false;
+    private boolean subsamplingAllowed = true; // xelat default is false
 
     private RenderDestination defaultDestination;
 
@@ -544,12 +545,20 @@ public class PDFRenderer
      * 
      * @throws IOException id the PageDrawer instance could not be created
      */
+    /*  begin custom code xelat
     protected PageDrawer createPageDrawer(PageDrawerParameters parameters) throws IOException
     {
         PageDrawer pageDrawer = new PageDrawer(parameters);
         pageDrawer.setAnnotationFilter(annotationFilter);
         return pageDrawer;
+    }  */
+
+    protected PageDrawer createPageDrawer(PageDrawerParameters params) throws IOException {
+        return new SafePageDrawer(params);
     }
+
+    /* end custom code xelat */
+
 
     private boolean hasBlendMode(PDPage page)
     {
